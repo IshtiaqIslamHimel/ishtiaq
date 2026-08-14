@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ishtiaq Islam Himel — Design & Video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#c97c52;
+    --accent-2:#e0a86b;
+    --accent-3:#b76a5b;
+    --bg:#1a1512;
+    --bg-soft:#241d18;
+    --surface:#fffdf9;
+    --surface-soft:#f6efe6;
+    --text:#241c15;
+    --text-soft:#8a7a6a;
+    --line:#ece2d3;
+    --radius:16px;
+    --shadow:0 12px 34px rgba(60,42,26,.12);
+    --font-head:'Sora',system-ui,-apple-system,sans-serif;
+    --font-body:'Inter',system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-body);
+    background:var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;color:#fff}
+  .hero-bg{position:absolute;inset:0;background:
+      radial-gradient(900px 560px at 12% -10%, color-mix(in srgb,var(--accent) 62%, transparent), transparent 62%),
+      radial-gradient(760px 540px at 92% 12%, color-mix(in srgb,var(--accent-2) 50%, transparent), transparent 62%),
+      radial-gradient(600px 500px at 50% 120%, color-mix(in srgb,var(--accent-3) 42%, transparent), transparent 65%),
+      var(--bg);
+  }
+  .hero-bg::after{content:'';position:absolute;inset:0;background:
+      linear-gradient(180deg, rgba(0,0,0,.18), transparent 30%),
+      linear-gradient(0deg, var(--bg) 0%, transparent 40%);
+  }
+  .hero-inner{position:relative;max-width:1180px;margin:0 auto;padding:72px 24px 64px;display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
+  .hero h1{font-family:var(--font-head);font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:-1.5px;line-height:1.05;margin:14px 0 16px}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .role{font-family:var(--font-head);font-weight:600;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:#d6c4ae}
+  .hero p.bio{color:#e6dccb;font-size:17px;max-width:520px}
+  .hero-actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    border:none;border-radius:12px;font-weight:600;font-size:14px;
+    padding:11px 20px;transition:.18s;line-height:1;cursor:pointer;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 6px 18px rgba(201,124,82,.35)}
+  .btn-primary:hover{transform:translateY(-1px);filter:brightness(1.06)}
+  .stats{display:flex;gap:34px;margin-top:34px;flex-wrap:wrap}
+  .stat .num{font-family:var(--font-head);font-size:30px;font-weight:800;color:#fff}
+  .stat .lbl{font-size:13px;color:#c9b89f;letter-spacing:.3px}
+  .hero-card{
+    background:linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:22px;padding:28px;
+    backdrop-filter:blur(18px) saturate(150%);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+    box-shadow:0 8px 32px rgba(0,0,0,.3);
+  }
+  .avatar-wrap{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+  .avatar{width:72px;height:72px;border-radius:20px;object-fit:cover;background:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  .hero-card h3{font-family:var(--font-head);font-size:19px;font-weight:700;margin-bottom:4px}
+  .hero-card .sub{color:#c9b89f;font-size:13px}
+
+  /* ---------- Work section ---------- */
+  .work{padding:56px 24px 70px;max-width:1180px;margin:0 auto}
+  .section-head{margin-bottom:22px}
+  .section-head h2{font-family:var(--font-head);font-size:28px;font-weight:800;letter-spacing:-.5px;color:#fff}
+  .section-head p{color:#c9b89f;font-size:14px}
+
+  .grid{columns:3 300px;column-gap:20px}
+  .card{
+    break-inside:avoid;margin-bottom:20px;border-radius:var(--radius);overflow:hidden;
+    background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+    backdrop-filter:blur(16px) saturate(140%);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    cursor:pointer;position:relative;
+    box-shadow:0 8px 32px rgba(0,0,0,.28);
+    transition:transform .2s, box-shadow .2s, border-color .2s;
+    border:1px solid rgba(255,255,255,.14);
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 20px 48px rgba(0,0,0,.42);border-color:rgba(255,255,255,.26)}
+  .card .cover{position:relative;width:100%;background:rgba(255,255,255,.04);overflow:hidden}
+  .card .cover img{width:100%;display:block;transition:transform .5s ease}
+  .card:hover .cover img{transform:scale(1.05)}
+  .card .play{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.25));
+  }
+  .card .play span{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.95);color:#111;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .card .badge{
+    position:absolute;top:12px;left:12px;background:rgba(15,17,23,.55);color:#fff;
+    font-size:11px;font-weight:600;letter-spacing:.4px;padding:5px 11px;border-radius:999px;backdrop-filter:blur(6px);
+  }
+  .card .body{padding:15px 17px 17px}
+  .card .body h3{font-family:var(--font-head);font-size:16.5px;font-weight:700;letter-spacing:-.2px;margin-bottom:3px;color:#fff}
+  .card .body .cat{font-size:12.5px;color:#c9b89f}
+
+  footer{color:#8a7a6a;text-align:center;padding:34px 24px;font-size:13px;border-top:1px solid rgba(255,255,255,.07)}
+
+  /* ---------- Lightbox ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(8,10,15,.78);backdrop-filter:blur(6px);z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
+  .overlay.open{display:flex}
+  .lb{width:100%;max-width:900px;max-height:90vh;background:transparent;display:flex;align-items:center;justify-content:center;position:relative}
+  .lb img{width:100%;max-height:85vh;object-fit:contain;border-radius:12px}
+  .lb video{width:100%;max-height:85vh;border-radius:12px;background:#000}
+  .lb .close{position:fixed;top:20px;right:24px;width:44px;height:44px;border-radius:12px;border:none;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
+  .lb .close:hover{background:rgba(255,255,255,.24)}
+
+  @media(max-width:820px){
+    .hero-inner{grid-template-columns:1fr;padding:48px 20px}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="role">Graphic Designer · Video Editor</div>
+      <h1>Ishtiaq Islam <span class="grad">Himel</span></h1>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">View My Work</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num">13</div><div class="lbl">Projects</div></div>
+        <div class="stat"><div class="num">12</div><div class="lbl">Designs</div></div>
+        <div class="stat"><div class="num">1</div><div class="lbl">Video</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="avatar-wrap">
+        <img class="avatar" src="assets/avatar.jpg" alt="Ishtiaq Islam Himel">
+        <div>
+          <h3>Ishtiaq Islam Himel</h3>
+          <div class="sub">Graphic Designer · Video Editor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="section-head">
+    <h2>Selected Work</h2>
+    <p>Designs &amp; edits — click any card to view it in full.</p>
+  </div>
+  <div class="grid">
+    <div class="card" data-type="video" data-src="assets/reel-video.mp4" data-title="Reel — Video Edit" data-cat="Video Editing">
+      <div class="cover">
+        <img src="assets/reel-thumb.jpg" alt="Reel — Video Edit">
+        <div class="play"><span>▶</span></div>
+        <span class="badge">Video</span>
+      </div>
+      <div class="body"><h3>Reel — Video Edit</h3><div class="cat">Video Editing</div></div>
+    </div>
+
+    <div class="card" data-type="image" data-src="assets/img1.png" data-title="Design Work 01" data-cat="Design">
+      <div class="cover"><img src="assets/img1.png" alt="Design Work 01"><span class="badge">Design</span></div>
+      <div class="body"><h3>Design Work 01</h3><div class="cat">Design</div></div>
+    </div>
+    <div class="card" data-type="image" data-src="assets/img2.jpg" data-title="Design Work 02" data-cat="Design">
+      <div class="cover"><img src="assets/img2.jpg" alt="Design Work 02"><span class="badge">Design</span></div>
+      <div class="body"><h3>Design Work 02</h3><div class="cat">Design</div></div>
+    </div>
+    <div class="card" data-type="image" data-src="assets/img3.jpg" data-title="Design Work 03" data-cat="Design">
+      <div class="cover"><img src="assets/img3.jpg" alt="Design Work 03"><span class="badge">Design</span></div>
+      <div class="body"><h3>Design Work 03</h3><div class="cat">Design</div></div>
+    </div>
+    <div class="card" data-type="image" data-src="assets/img4.jpg" data-title="Design Work 04" data-cat="Design">
+      <div class="cover"><img src="assets/img4.jpg" alt="Design Work 04"><span class="badge">Design</span></div>
+      <div class="body"><h3>Design Work 04</h3><div class="cat">Design</div></div>
+    </div>
+    <div class="card" data-type="image" data-src="assets/img5.jpg" data-title="Design Work 05" data-cat="Design">
+      <div class="cover"><img src="assets/img5.jpg" alt="Design Work 05"><span class="badge">Design</span></div>
+      <div class="body"><h3>Design Work 05</h3><div class="cat">Design</div></div>
+    </div>
+    <div class="card" data-type="image" data-src="assets/img6.jpg" data-title="Design Work 06" data-cat="Design">
+      <div class="cover"><img src="assets/img6.jpg" alt="Design Work 06"><span class="badge">Design</span></div>
+      <div class="body"><h3>Design Work 06</h3><div class="cat">Design</div></div>
+    </div>
+    <div class="card" data-type="image" data-src="assets/img7.jpg" data-title="Design Work 07" data-cat="Design">
+      <div class="cover"><img src="assets/img7.jpg" alt="Design Work 07"><span class="badge">Design</span></div>
+      <div class="body"><h3>Design Work 07</h3><div class="cat">Design</div></div>
+    </div>
+    <div class="card" data-type="image" data-src="assets/img8.jpeg" data-title="Design Work 08" data-cat="Design">
+      <div class="cover"><img src="assets/img8.jpeg" alt="Design Work 08"><span class="badge">Design</span></div>
+      <div class="body"><h3>Design Work 08</h3><div class="cat">Design</div></div>
+    </div>
+    <div class="card" data-type="image" data-src="assets/img9.jpeg" data-title="Design Work 09" data-cat="Design">
+      <div class="cover"><img src="assets/img9.jpeg" alt="Design Work 09"><span class="badge">Design</span></div>
+      <div class="body"><h3>Design Work 09</h3><div class="cat">Design</div></div>
+    </div>
+    <div class="card" data-type="image" data-src="assets/img10.png" data-title="Design Work 10" data-cat="Design">
+      <div class="cover"><img src="assets/img10.png" alt="Design Work 10"><span class="badge">Design</span></div>
+      <div class="body"><h3>Design Work 10</h3><div class="cat">Design</div></div>
+    </div>
+    <div class="card" data-type="image" data-src="assets/img11.jpeg" data-title="Design Work 11" data-cat="Design">
+      <div class="cover"><img src="assets/img11.jpeg" alt="Design Work 11"><span class="badge">Design</span></div>
+      <div class="body"><h3>Design Work 11</h3><div class="cat">Design</div></div>
+    </div>
+    <div class="card" data-type="image" data-src="assets/img12.jpeg" data-title="Design Work 12" data-cat="Design">
+      <div class="cover"><img src="assets/img12.jpeg" alt="Design Work 12"><span class="badge">Design</span></div>
+      <div class="body"><h3>Design Work 12</h3><div class="cat">Design</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Ishtiaq Islam Himel</footer>
+
+<!-- Lightbox -->
+<div class="overlay" id="overlay">
+  <button class="close" id="lbClose">✕</button>
+  <div class="lb" id="lb"></div>
+</div>
+
+<script>
+  const overlay=document.getElementById('overlay');
+  const lb=document.getElementById('lb');
+  const cards=document.querySelectorAll('.card');
+  cards.forEach(card=>{
+    card.addEventListener('click',()=>{
+      const type=card.dataset.type;
+      const src=card.dataset.src;
+      const title=card.dataset.title;
+      lb.innerHTML='';
+      if(type==='video'){
+        const v=document.createElement('video');
+        v.src=src;v.controls=true;v.autoplay=true;v.playsInline=true;
+        lb.appendChild(v);
+      }else{
+        const img=document.createElement('img');
+        img.src=src;img.alt=title;
+        lb.appendChild(img);
+      }
+      overlay.classList.add('open');
+      document.body.style.overflow='hidden';
+    });
+  });
+  function close(){overlay.classList.remove('open');document.body.style.overflow='';lb.innerHTML=''}
+  document.getElementById('lbClose').onclick=close;
+  overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+</script>
+</body>
+</html>

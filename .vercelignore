@@ -1,0 +1,6 @@
+# These files are for local development only — skip them on Vercel.
+server.py
+reference.png
+uploads/
+.vercelignore
+DEPLOY.md
